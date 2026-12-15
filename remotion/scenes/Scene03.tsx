@@ -30,7 +30,7 @@ export const Scene03: React.FC = () => {
             {/* Shimmer highlight over the loading message */}
             <ShimmerSweep
               frame={f}
-              rect={{ x: 60, y: 374, w: 610, h: 60 }}
+              rect={{ x: 60, y: 374, w: 662, h: 60 }}
               start={T.loadingAt + 4}
               end={T.replyAt}
             />

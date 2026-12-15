@@ -12,7 +12,6 @@ import { colors } from "../theme";
  */
 export const Scene05: React.FC = () => {
   const T = clipTimings.reception;
-  const rowC = center(targets.recRowBilal);
   const histC = center(targets.recHistoryRow);
   const loginBtnC = center(targets.loginButton);
 
@@ -20,9 +19,7 @@ export const Scene05: React.FC = () => {
     <ClipScene
       clip="reception"
       seed={4.2}
-      cues={[
-        { at: T.rowFlashAt - 10, hold: 118, scale: 1.05, cx: 960, cy: 520, inDur: 26, outDur: 30 },
-      ]}
+      cues={[]}
       fallback={(f) => <FallbackReception frame={f} />}
       overlays={(f, isReal) => (
         <>
@@ -53,16 +50,18 @@ export const Scene05: React.FC = () => {
             icon={<History size={28} />}
           />
 
-          {/* Subtle idle pulse on "Reset demo data" (NOT clicked) */}
-          <PulseRing
-            frame={f}
-            rect={targets.recReset}
-            start={T.resetPulseAt}
-            end={340}
-            pad={6}
-            radius={14}
-            color={colors.cancelBorder}
-          />
+          {/* Subtle idle pulse on "Reset demo data" over real footage (fallback pulses the button itself) */}
+          {isReal && (
+            <PulseRing
+              frame={f}
+              rect={targets.recReset}
+              start={T.resetPulseAt}
+              end={340}
+              pad={6}
+              radius={14}
+              color={colors.cancelBorder}
+            />
+          )}
         </>
       )}
     />
