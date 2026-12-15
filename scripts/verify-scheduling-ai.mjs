@@ -215,7 +215,7 @@ async function run() {
   // Verify DB was NOT mutated yet
   const beforeDecline = await api("/api/appointments", {}, bilalCookie);
   assert.equal(
-    beforeDecline.body.appointments[0].startDatetime,
+    beforeDecline.body.appointments[0].startAt,
     "2026-12-17T11:00:00+05:00",
     "Proposal must NOT mutate DB before confirmation"
   );
@@ -234,7 +234,7 @@ async function run() {
   assert.equal(declineRes.body.pendingProposal, null);
   const afterDecline = await api("/api/appointments", {}, bilalCookie);
   assert.equal(
-    afterDecline.body.appointments[0].startDatetime,
+    afterDecline.body.appointments[0].startAt,
     "2026-12-17T11:00:00+05:00",
     "'No, leave it' must leave DB completely untouched"
   );
@@ -269,7 +269,7 @@ async function run() {
 
   const afterConfirm = await api("/api/appointments", {}, bilalCookie);
   assert.equal(
-    afterConfirm.body.appointments[0].startDatetime,
+    afterConfirm.body.appointments[0].startAt,
     "2026-12-18T11:00:00+05:00",
     "Explicit confirmation must update DB"
   );
@@ -302,7 +302,7 @@ async function run() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        patientUserId: "user-usama",
+        patientId: "user-usama",
         doctorId: "dr-nadia-rehman",
         dateStr: "2026-12-21",
         startTime: "10:00",

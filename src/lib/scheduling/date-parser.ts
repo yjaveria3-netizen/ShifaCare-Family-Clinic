@@ -163,14 +163,35 @@ export function resolveRelativeClinicDate(
   }
 
   // 3. Relative day words (check "day after tomorrow" & "parson" before "tomorrow"/"kal")
-  if (/\b(day after tomorrow|parson|parso)\b/.test(lower)) {
+  if (/\b(day after tomorrow|parson|parso)\b/.test(lower) || /پرسوں/.test(raw)) {
     return addDaysToDate(today, 2);
   }
-  if (/\b(tomorrow|kal)\b/.test(lower)) {
+  if (/\b(tomorrow|kal)\b/.test(lower) || /(?:^|\s)کل(?:\s|$|[،۔.!?])/.test(raw)) {
     return addDaysToDate(today, 1);
   }
-  if (/\b(today|aaj)\b/.test(lower)) {
+  if (/\b(today|aaj)\b/.test(lower) || /(?:^|\s)آج(?:\s|$|[،۔.!?])/.test(raw)) {
     return today;
+  }
+
+  // 3b. Urdu script weekday references (e.g. "جمعہ", "اگلے پیر", "جمعرات")
+  const urduWeekdayMap: Array<[RegExp, WeekdayNumber]> = [
+    [/اتوار/, 0],
+    [/پیر/, 1],
+    [/منگل/, 2],
+    [/بدھ/, 3],
+    [/جمعرات/, 4],
+    [/جمعہ|جمعے/, 5],
+    [/ہفتہ|ہفتے/, 6],
+  ];
+  for (const [pattern, targetDay] of urduWeekdayMap) {
+    if (pattern.test(raw)) {
+      const todayWeekday = getWeekdayForDate(today);
+      let delta = (targetDay - todayWeekday + 7) % 7;
+      if (/(اگلے|اگلا|اگلی)/.test(raw) && delta === 0) {
+        delta = 7;
+      }
+      return addDaysToDate(today, delta);
+    }
   }
 
   // 4. Weekday references ("next Monday", "next Tuesday", "Friday", "agle jumma")

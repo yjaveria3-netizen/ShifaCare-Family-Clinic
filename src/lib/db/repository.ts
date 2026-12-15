@@ -95,7 +95,7 @@ export interface ChangeLogRecord {
 
 export function listUsers(): UserRecord[] {
   const db = ensureDatabaseSeeded();
-  return db
+  const rows = db
     .prepare(
       `SELECT id, email, name, role,
               patient_key AS patientKey, doctor_key AS doctorKey,
@@ -104,6 +104,7 @@ export function listUsers(): UserRecord[] {
        ORDER BY CASE role WHEN 'reception' THEN 1 WHEN 'patient' THEN 2 ELSE 3 END, name ASC`
     )
     .all() as unknown as UserRecord[];
+  return rows.map((r) => ({ ...r }));
 }
 
 export function authenticateDemoUser(
@@ -210,7 +211,7 @@ export function listAppointments(filters?: {
 
   const whereSql = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
 
-  return db
+  const rows = db
     .prepare(
       `SELECT a.id, a.token_number AS tokenNumber,
               a.patient_id AS patientId,
@@ -232,6 +233,7 @@ export function listAppointments(filters?: {
        ORDER BY a.start_at ASC, a.token_number ASC`
     )
     .all(...params) as unknown as AppointmentRecord[];
+  return rows.map((r) => ({ ...r }));
 }
 
 export function getDoctorAvailability(doctorId: string, dateStr: string) {
@@ -445,7 +447,7 @@ export function listChatMessages(sessionOrUserId?: string): ChatMessageRecord[] 
 
 export function listChangeLogs(limit = 100): ChangeLogRecord[] {
   const db = ensureDatabaseSeeded();
-  return db
+  const rows = db
     .prepare(
       `SELECT id, appointment_id AS appointmentId, action,
               old_start AS oldStart, new_start AS newStart,
@@ -456,6 +458,7 @@ export function listChangeLogs(limit = 100): ChangeLogRecord[] {
        LIMIT ?`
     )
     .all(limit) as unknown as ChangeLogRecord[];
+  return rows.map((r) => ({ ...r }));
 }
 
 export function getClinicDatabaseSnapshot() {

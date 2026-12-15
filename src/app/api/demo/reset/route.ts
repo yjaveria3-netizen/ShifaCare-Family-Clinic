@@ -1,11 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { listAppointments, resetDemoData } from "@/lib/db";
+import type { UiLanguage } from "@/lib/i18n/translations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   const sessionUser = await getSessionUser();
   if (!sessionUser) {
     return NextResponse.json(
@@ -21,6 +22,14 @@ export async function POST() {
     );
   }
 
+  let language: UiLanguage = "en";
+  try {
+    const body = (await request.json()) as { language?: unknown };
+    if (body?.language === "ur") language = "ur";
+  } catch {
+    // Empty body is valid
+  }
+
   try {
     const summary = resetDemoData();
     const appointments = listAppointments();
@@ -28,7 +37,9 @@ export async function POST() {
     return NextResponse.json({
       ok: true,
       message:
-        "ShifaCare Family Clinic demo data reset to exact initial seed state.",
+        language === "ur"
+          ? "شفا کیئر فیملی کلینک کا ڈیمو ڈیٹا ابتدائی حالت میں بحال کر دیا گیا ہے۔"
+          : "ShifaCare Family Clinic demo data reset to exact initial seed state.",
       ...summary,
       appointments,
     });

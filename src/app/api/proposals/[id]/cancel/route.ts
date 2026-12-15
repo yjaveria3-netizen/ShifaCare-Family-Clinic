@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { appendChatMessage } from "@/lib/db";
 import { cancel_change, get_my_appointments } from "@/lib/scheduling/tools";
+import type { UiLanguage } from "@/lib/i18n/translations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   const sessionUser = await getSessionUser();
@@ -16,6 +17,14 @@ export async function POST(
       { ok: false, error: "Authentication required." },
       { status: 401 }
     );
+  }
+
+  let language: UiLanguage = "en";
+  try {
+    const body = (await request.json()) as { language?: unknown };
+    if (body?.language === "ur") language = "ur";
+  } catch {
+    // Empty body is valid
   }
 
   const { id } = await context.params;
@@ -35,16 +44,21 @@ export async function POST(
     );
   }
 
+  const message =
+    language === "ur"
+      ? "سمجھ گیا — کوئی تبدیلی نہیں کی گئی۔ آپ کی موجودہ اپوائنٹمنٹ برقرار ہے۔"
+      : result.message;
+
   appendChatMessage({
     sessionOrUserId: `chat:${sessionUser.id}`,
     role: "assistant",
-    content: result.message,
+    content: message,
     proposalJson: { proposalId: id, decision: "CANCELLED" },
   });
 
   return NextResponse.json({
     ok: true,
-    message: result.message,
+    message,
     myAppointments: get_my_appointments(sessionUser),
   });
 }

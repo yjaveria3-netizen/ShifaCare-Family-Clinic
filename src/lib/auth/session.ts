@@ -99,5 +99,13 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     .prepare("SELECT id, email, name, role FROM users WHERE id = ?")
     .get(payload.uid) as SessionUser | undefined;
 
-  return row ?? null;
+  if (!row) return null;
+
+  // Return a plain object (node:sqlite rows have a null prototype, which RSC rejects)
+  return {
+    id: row.id,
+    email: row.email,
+    name: row.name,
+    role: row.role,
+  };
 }

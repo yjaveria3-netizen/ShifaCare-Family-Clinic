@@ -110,14 +110,19 @@ export function resolveDoctor(
       d.specialty.toLowerCase().includes(q) ||
       (q.includes("dent") && d.departmentCode === "DNT") ||
       (q.includes("daant") && d.departmentCode === "DNT") ||
+      ((q.includes("کاشف") || q.includes("دانت")) && d.departmentCode === "DNT") ||
       ((q.includes("paed") ||
         q.includes("ped") ||
         q.includes("child") ||
-        q.includes("bach")) &&
+        q.includes("bach") ||
+        q.includes("آمنہ") ||
+        q.includes("بچوں") ||
+        q.includes("بچے")) &&
         d.departmentCode === "PED") ||
       ((q.includes("gp") ||
         q.includes("general") ||
-        q.includes("physician")) &&
+        q.includes("physician") ||
+        q.includes("نادیہ")) &&
         d.departmentCode === "GP")
   );
   return byNameOrSpec ?? null;
