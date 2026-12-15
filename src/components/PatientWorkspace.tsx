@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import type { ClientUser } from "@/components/ClinicHeader";
+import { ChatMessageContent } from "@/components/ChatMessageContent";
 import {
   formatVoiceDuration,
   MAX_RECORDING_SECONDS,
@@ -565,12 +566,12 @@ export function PatientWorkspace({
                 if (isEmergency) {
                   return (
                     <div key={msg.id} className="flex justify-start">
-                      <div className="max-w-[88%] rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C] leading-relaxed whitespace-pre-wrap">
+                      <div className="max-w-[88%] rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C] leading-relaxed">
                         <div className="mb-1.5 flex items-center gap-1.5 font-semibold">
                           <ShieldAlert className="h-4 w-4 shrink-0" />
                           {t.emergencyBannerHeader}
                         </div>
-                        {displayContent}
+                        <ChatMessageContent content={displayContent} />
                       </div>
                     </div>
                   );
@@ -579,13 +580,13 @@ export function PatientWorkspace({
                 return (
                   <div key={msg.id} className="flex justify-start">
                     <div
-                      className={`max-w-[86%] rounded-xl border px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                      className={`max-w-[86%] rounded-xl border px-4 py-2.5 text-sm leading-relaxed ${
                         isPrivacy
                           ? "border-[#FDE68A] bg-[#FFFBEB] text-[#0F172A]"
                           : "border-[#E2E8F0] bg-[#F1F5F9] text-[#0F172A]"
                       }`}
                     >
-                      {displayContent}
+                      <ChatMessageContent content={displayContent} />
                     </div>
                   </div>
                 );
