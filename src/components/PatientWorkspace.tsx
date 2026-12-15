@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { ClientUser } from "@/components/ClinicHeader";
 import { ChatMessageContent } from "@/components/ChatMessageContent";
+import { EmergencyCallLink } from "@/components/EmergencyCallLink";
 import {
   formatVoiceDuration,
   MAX_RECORDING_SECONDS,
@@ -572,10 +573,19 @@ export function PatientWorkspace({
                           {t.emergencyBannerHeader}
                         </div>
                         <ChatMessageContent content={displayContent} />
+                        <div className="mt-3 pt-2.5 border-t border-[#FECACA]">
+                          <EmergencyCallLink
+                            lang={lang}
+                            variant="solid"
+                            showDesktopHint
+                          />
+                        </div>
                       </div>
                     </div>
                   );
                 }
+
+                const mentions1122 = /\b1122\b/.test(displayContent);
 
                 return (
                   <div key={msg.id} className="flex justify-start">
@@ -587,6 +597,15 @@ export function PatientWorkspace({
                       }`}
                     >
                       <ChatMessageContent content={displayContent} />
+                      {mentions1122 && (
+                        <div className="mt-2.5 pt-2 border-t border-[#FECACA]">
+                          <EmergencyCallLink
+                            lang={lang}
+                            variant="solid"
+                            showDesktopHint
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -972,6 +991,24 @@ export function PatientWorkspace({
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Emergency 1122 Notice & One-Tap Call Link */}
+          <section className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-xs text-[#B91C1C] leading-relaxed">
+            <div className="flex items-start gap-2">
+              <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="space-y-2.5">
+                <p>
+                  <span className="font-semibold">{t.emergencyTitle}</span>{" "}
+                  {t.emergencyBody}
+                </p>
+                <EmergencyCallLink
+                  lang={lang}
+                  variant="outline"
+                  showDesktopHint
+                />
+              </div>
             </div>
           </section>
         </aside>

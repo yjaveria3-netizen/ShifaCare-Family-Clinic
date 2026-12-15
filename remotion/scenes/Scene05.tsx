@@ -21,7 +21,7 @@ export const Scene05: React.FC = () => {
       clip="reception"
       seed={4.2}
       cues={[
-        { at: T.rowFlashAt - 10, hold: 118, scale: 1.16, cx: rowC.x, cy: rowC.y + 90, inDur: 26, outDur: 30 },
+        { at: T.rowFlashAt - 10, hold: 118, scale: 1.05, cx: 960, cy: 520, inDur: 26, outDur: 30 },
       ]}
       fallback={(f) => <FallbackReception frame={f} />}
       overlays={(f, isReal) => (

@@ -26,6 +26,7 @@ export const Subtitles: React.FC = () => {
   scene.subtitle.forEach((p, idx) => {
     if (local >= p.at) active = idx;
   });
+  if (active < 0) return null;
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -59,20 +60,20 @@ export const Subtitles: React.FC = () => {
           }}
         >
           {scene.subtitle.map((p, idx) => {
-            const shown = idx <= active;
+            if (idx > active) return null;
             const isActive = idx === active;
             const appear = sp(frame, start + p.at, "snappy");
             return (
               <React.Fragment key={idx}>
                 {idx > 0 && (
-                  <span style={{ whiteSpace: "pre", color: colors.placeholder, opacity: shown ? 1 : 0 }}>{scene.joiner}</span>
+                  <span style={{ whiteSpace: "pre", color: colors.placeholder }}>{scene.joiner}</span>
                 )}
                 <span
                   style={{
                     color: isActive ? colors.textTeal : colors.textPrimary,
-                    opacity: shown ? clamp01(appear * 2) : 0,
+                    opacity: clamp01(appear * 2),
                     display: "inline-block",
-                    transform: `translateY(${shown ? (1 - appear) * 10 : 10}px)`,
+                    transform: `translateY(${(1 - appear) * 10}px)`,
                     whiteSpace: "pre",
                   }}
                 >

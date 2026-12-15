@@ -46,7 +46,11 @@ export const FallbackLogin: React.FC<{ frame: number }> = ({ frame }) => {
   ];
   return (
     <AppLayer>
-      <AppHeader frame={frame} user={frame >= T.successAt ? BILAL : null} />
+      <AppHeader
+        frame={frame}
+        user={frame >= T.successAt ? BILAL : null}
+        datePillDrop={frame >= T.successAt ? T.datePillAt : undefined}
+      />
       {loginO > 0.01 && (
         <div style={{ position: "absolute", inset: 0, opacity: loginO }}>
           <LoginView

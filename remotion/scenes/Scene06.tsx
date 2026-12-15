@@ -52,13 +52,13 @@ export const Scene06: React.FC = () => {
             frame={f}
             start={T.conflictAt + 2}
             end={T.confirmCardAt}
-            x={1136}
-            y={460}
+            x={152}
+            y={640}
             label="Double booking blocked"
             sub="Database UNIQUE rule · no other patient exposed"
-            target={{ x: targets.conflictBubble.x + targets.conflictBubble.w + 8, y: conflictC.y }}
+            target={{ x: conflictC.x, y: targets.conflictBubble.y + targets.conflictBubble.h + 8 }}
             tone="amber"
-            from="left"
+            from="top"
             icon={<BlockedShield frame={f} start={T.conflictAt + 2} size={30} />}
           />
 

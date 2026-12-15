@@ -85,7 +85,7 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
         width: w,
         height: h,
         boxSizing: "border-box",
-        padding: "16px 22px",
+        padding: "12px 20px",
         borderRadius: radii.card + 2,
         background: colors.surface,
         border: `${active ? 2 : 1}px solid ${active ? colors.primary : colors.border}`,
@@ -94,18 +94,19 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
         opacity: clamp01(enter * 1.5) * (1 - dim),
         transform: `translateY(${(1 - enter) * 34}px) scale(${0.96 + 0.04 * enter})`,
         transformOrigin: "50% 0",
+        overflow: "hidden",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 26, fontWeight: 700, letterSpacing: -0.4, color: colors.textPrimary }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 23, fontWeight: 700, letterSpacing: -0.4, color: colors.textPrimary }}>
         <span
           style={{
-            width: 34,
-            height: 34,
+            width: 30,
+            height: 30,
             borderRadius: 9999,
             background: colors.teal,
             border: `1px solid ${colors.borderTeal}`,
             color: colors.textTeal,
-            fontSize: 18,
+            fontSize: 16,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -118,14 +119,14 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
       </div>
 
       {data.example && (
-        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8, opacity: clamp01((f - exampleStart + 4) / 6) }}>
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 6, opacity: clamp01((f - exampleStart + 4) / 6) }}>
           <div
             style={{
-              borderRadius: 12,
+              borderRadius: 10,
               background: colors.bubblePatient,
               color: colors.white,
-              padding: "6px 16px",
-              fontSize: 23,
+              padding: "4px 14px",
+              fontSize: 19,
               fontWeight: 500,
               fontVariantNumeric: "tabular-nums",
               minWidth: 40,
@@ -137,7 +138,7 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
         </div>
       )}
 
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 14, marginTop: 10, opacity: clamp01(ansP * 2), transform: `translateY(${(1 - ansP) * 16}px)` }}>
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginTop: 8, opacity: clamp01(ansP * 2), transform: `translateY(${(1 - ansP) * 14}px)` }}>
         <AnswerIcon id={data.id} frame={frame} start={start + answerStart} />
         <div style={{ flex: 1 }}>
           <div
@@ -145,16 +146,16 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
               emergencyTone
                 ? {
                     position: "relative",
-                    borderRadius: 12,
+                    borderRadius: 10,
                     border: `1px solid ${colors.borderEmergency}`,
                     background: colors.emergency,
                     color: colors.textEmergency,
-                    padding: "8px 14px",
-                    fontSize: 22,
+                    padding: "6px 12px",
+                    fontSize: 19,
                     fontWeight: 500,
-                    lineHeight: 1.4,
+                    lineHeight: 1.35,
                   }
-                : { fontSize: 22, color: colors.textMuted, lineHeight: 1.4, fontWeight: 500, paddingTop: 2 }
+                : { fontSize: 19.5, color: colors.textMuted, lineHeight: 1.35, fontWeight: 500, paddingTop: 2 }
             }
           >
             {emergencyTone && (
@@ -162,7 +163,7 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
                 style={{
                   position: "absolute",
                   inset: -1,
-                  borderRadius: 12,
+                  borderRadius: 10,
                   border: `2.5px solid ${colors.textEmergency}`,
                   opacity: 0.2 + pulse(frame, 150) * 0.5,
                 }}
@@ -170,15 +171,15 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
             )}
             {emergencyTone ? (
               <>
-                No booking is made. Call <strong style={{ fontWeight: 800, fontSize: 25 }}>1122</strong> or go to the nearest emergency department now.
+                No booking is made. Call <strong style={{ fontWeight: 800, fontSize: 22 }}>1122</strong> or go to the nearest emergency department now.
               </>
             ) : (
               data.answer
             )}
           </div>
           {data.chips && (
-            <div style={{ display: "flex", gap: 10, marginTop: 8, alignItems: "center" }}>
-              <span style={{ fontSize: 18, color: colors.textCaption, fontWeight: 600 }}>Free slots</span>
+            <div style={{ display: "flex", gap: 8, marginTop: 6, alignItems: "center" }}>
+              <span style={{ fontSize: 16, color: colors.textCaption, fontWeight: 600 }}>Free slots</span>
               {data.chips.map((c, i) => {
                 const cp = sp(frame, start + answerStart + 18 + i * 7, "snappy");
                 return (
@@ -189,8 +190,8 @@ export const FaqCard: React.FC<Props> = ({ data, frame, start, nextStart, x, y, 
                       border: `1px solid ${colors.borderSage}`,
                       background: colors.sage,
                       color: colors.textSuccess,
-                      padding: "2px 14px",
-                      fontSize: 20,
+                      padding: "2px 12px",
+                      fontSize: 17,
                       fontWeight: 600,
                       fontVariantNumeric: "tabular-nums",
                       opacity: clamp01(cp * 2),

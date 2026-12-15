@@ -76,7 +76,7 @@ const FallbackEdgePip: React.FC<{ frame: number; activeIdx: number; cardStart: n
               lineHeight: 1.4,
             }}
           >
-            {card.example ?? "Can you diagnose my fever and book an antibiotic?"}
+            {card.example ?? "Can you tell me what I have and move my booking automatically?"}
           </div>
         </div>
 

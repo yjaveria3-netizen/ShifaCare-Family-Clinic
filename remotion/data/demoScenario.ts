@@ -406,10 +406,10 @@ export const targets = {
   recHistoryRow: toPage(APP.recHistoryRow),
   recReset: toPage(APP.recReset),
   /** Alternative-slot chips in the conflict message (Scene 6). */
-  altChip1030: { x: 98, y: 560, w: 118, h: 56 },
-  altChip1130: { x: 236, y: 560, w: 118, h: 56 },
+  altChip1030: { x: 84, y: 470, w: 102, h: 42 },
+  altChip1130: { x: 202, y: 470, w: 102, h: 42 },
   /** Conflict (amber) bubble. */
-  conflictBubble: { x: 60, y: 372, w: 760, h: 150 },
+  conflictBubble: { x: 60, y: 360, w: 696, h: 174 },
 };
 
 /**

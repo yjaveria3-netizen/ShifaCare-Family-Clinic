@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AlertCircle, Clock, Lock, Mail, UserCheck } from "lucide-react";
 import type { ClientUser } from "@/components/ClinicHeader";
+import { EmergencyCallLink } from "@/components/EmergencyCallLink";
 import type { DoctorWithScheduleSummary } from "@/lib/scheduling/tools";
 import {
   localizeDoctorName,
@@ -313,9 +314,12 @@ export function LoginView({ lang, doctors, onAuthenticated }: LoginViewProps) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-xs text-[#B91C1C] leading-relaxed">
-            <span className="font-semibold">{t.emergencyTitle}</span>{" "}
-            {t.emergencyBody}
+          <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-xs text-[#B91C1C] leading-relaxed space-y-2.5">
+            <p>
+              <span className="font-semibold">{t.emergencyTitle}</span>{" "}
+              {t.emergencyBody}
+            </p>
+            <EmergencyCallLink lang={lang} variant="outline" showDesktopHint />
           </div>
         </aside>
       </div>

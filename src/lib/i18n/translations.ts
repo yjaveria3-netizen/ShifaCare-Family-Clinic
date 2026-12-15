@@ -316,6 +316,9 @@ export const UI_COPY = {
     emergencyTitle: "Emergency notice:",
     emergencyBody:
       "For severe chest pain, trouble breathing, or life-threatening emergencies, do not wait for an appointment — call 1122 or go to the nearest emergency department immediately.",
+    callEmergencyAria: "Call emergency services 1122",
+    callEmergencyDesktopHint:
+      "Tap on mobile to open your dialer, or dial 1122 from any phone.",
     // Patient view
     assistantHeading: "Appointment Assistant",
     assistantSub:
@@ -428,6 +431,9 @@ export const UI_COPY = {
     emergencyTitle: "ہنگامی اطلاع:",
     emergencyBody:
       "سینے میں شدید درد، سانس لینے میں دشواری، یا کسی بھی ہنگامی طبی حالت میں اپوائنٹمنٹ کا انتظار نہ کریں — فوری طور پر 1122 پر کال کریں یا قریبی ہسپتال کے ایمرجنسی ڈیپارٹمنٹ جائیں۔",
+    callEmergencyAria: "ہنگامی طبی امداد کے لیے 1122 پر کال کریں",
+    callEmergencyDesktopHint:
+      "موبائل پر کال کے لیے ٹیپ کریں، یا کسی بھی فون سے 1122 ڈائل کریں۔",
     // Patient view
     assistantHeading: "اپوائنٹمنٹ اسسٹنٹ",
     assistantSub:

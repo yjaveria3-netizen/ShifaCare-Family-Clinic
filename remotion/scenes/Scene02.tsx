@@ -64,10 +64,12 @@ export const Scene02: React.FC = () => {
             icon={<CalendarCheck2 size={28} />}
           />
 
-          {/* Clinic date pill dropping in from the top so it always stands out over real or fallback UI */}
-          <div style={{ position: "absolute", left: targets.datePill.x - 16, top: targets.datePill.y - 6, pointerEvents: "none" }}>
-            <ClinicDatePill frame={f} dropAt={T.datePillAt} scale={1.55} />
-          </div>
+          {/* Clinic date pill dropping in from the top over real footage */}
+          {isReal && (
+            <div style={{ position: "absolute", left: targets.datePill.x - 16, top: targets.datePill.y - 6, pointerEvents: "none" }}>
+              <ClinicDatePill frame={f} dropAt={T.datePillAt} scale={1.55} />
+            </div>
+          )}
         </>
       )}
     />

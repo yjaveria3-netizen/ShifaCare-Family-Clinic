@@ -46,13 +46,13 @@ export const Scene04: React.FC = () => {
               frame={f}
               start={T.arrowAt}
               end={T.clickAt + 10}
-              x={1154}
-              y={536}
+              x={168}
+              y={792}
               label="Nothing is changed yet."
               sub="Database stays untouched until Confirm"
-              target={{ x: targets.confirmCard.x + targets.confirmCard.w + 10, y: cardC.y + 10 }}
+              target={{ x: cardC.x - 20, y: targets.confirmCard.y + targets.confirmCard.h + 10 }}
               tone="amber"
-              from="left"
+              from="top"
               icon={<Lock size={28} />}
             />
 

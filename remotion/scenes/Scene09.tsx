@@ -39,7 +39,7 @@ export const Scene09: React.FC = () => {
   const groqP = sp(f, 256, "soft");
 
   // Looping subtle click-ripple on the website pill during the hold
-  const rippleFrame = ((f - 252) % 64) + 252;
+  const rippleAt = 252 + Math.max(0, Math.floor((f - 252) / 64)) * 64;
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY, overflow: "hidden" }}>
@@ -274,7 +274,7 @@ export const Scene09: React.FC = () => {
             {f >= 252 && (
               <ClickRipple
                 frame={f}
-                at={rippleFrame - ((f - 252) % 64) + Math.floor((f - 252) / 64) * 64}
+                at={rippleAt}
                 x={440}
                 y={40}
                 color={colors.primary}
